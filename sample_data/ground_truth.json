@@ -1,0 +1,316 @@
+{
+  "seed": 7,
+  "as_of": "2026-12-01",
+  "employees": 250,
+  "census_rows": 1407,
+  "carrier_rows": 1306,
+  "census_defects": [
+    {
+      "member_id": "E10212",
+      "plan_code": "MED-PPO",
+      "rule": "REQUIRED_MISSING",
+      "severity": "ERROR",
+      "note": "blank last name",
+      "family": "E10212"
+    },
+    {
+      "member_id": "E10143",
+      "plan_code": "DEN-BASIC",
+      "rule": "SSN_FORMAT",
+      "severity": "ERROR",
+      "note": "SSN truncated to 7 digits",
+      "family": "E10143"
+    },
+    {
+      "member_id": "E10227",
+      "plan_code": "DEN-BASIC",
+      "rule": "SSN_INVALID",
+      "severity": "ERROR",
+      "note": "SSN area 000",
+      "family": "E10227"
+    },
+    {
+      "member_id": "E10197",
+      "plan_code": "DEN-BASIC",
+      "rule": "DOB_FUTURE",
+      "severity": "ERROR",
+      "note": "birth year keyed as next year",
+      "family": "E10197"
+    },
+    {
+      "member_id": "E10035",
+      "plan_code": "MED-PPO",
+      "rule": "DATE_UNPARSEABLE",
+      "severity": "ERROR",
+      "note": "garbage birth date",
+      "family": "E10035"
+    },
+    {
+      "member_id": "E10119",
+      "plan_code": "DEN-BASIC",
+      "rule": "PLAN_UNKNOWN",
+      "severity": "ERROR",
+      "note": "plan not in catalog",
+      "family": "E10119"
+    },
+    {
+      "member_id": "E10245",
+      "plan_code": "DEN-BASIC",
+      "rule": "TIER_UNKNOWN",
+      "severity": "ERROR",
+      "note": "tier not recognized",
+      "family": "E10245"
+    },
+    {
+      "member_id": "E10178",
+      "plan_code": "DEN-BASIC",
+      "rule": "TERM_BEFORE_EFFECTIVE",
+      "severity": "ERROR",
+      "note": "term date before effective date",
+      "family": "E10178"
+    },
+    {
+      "member_id": "E10130",
+      "plan_code": "VIS-STD",
+      "rule": "DUPLICATE_ROW",
+      "severity": "ERROR",
+      "note": "row pasted twice",
+      "family": "E10130"
+    },
+    {
+      "member_id": "E10201-01",
+      "plan_code": "MED-HDHP",
+      "rule": "SSN_SHARED",
+      "severity": "ERROR",
+      "note": "spouse keyed with employee's SSN",
+      "family": "E10201"
+    },
+    {
+      "member_id": "E10244-02",
+      "plan_code": "VIS-STD",
+      "rule": "DEPENDENT_OVERAGE",
+      "severity": "WARNING",
+      "note": "child is 27",
+      "family": "E10244"
+    },
+    {
+      "member_id": "E10133",
+      "plan_code": "DEN-BASIC",
+      "rule": "TIER_DEPENDENT_MISMATCH",
+      "severity": "WARNING",
+      "note": "employee-only tier but spouse enrolled",
+      "family": "E10133"
+    },
+    {
+      "member_id": "E10155",
+      "plan_code": "MED-HDHP",
+      "rule": "REQUIRED_MISSING",
+      "severity": "ERROR",
+      "note": "blank last name",
+      "family": "E10155"
+    },
+    {
+      "member_id": "E10184",
+      "plan_code": "MED-PPO",
+      "rule": "SSN_FORMAT",
+      "severity": "ERROR",
+      "note": "SSN truncated to 7 digits",
+      "family": "E10184"
+    },
+    {
+      "member_id": "E10089",
+      "plan_code": "MED-HDHP",
+      "rule": "SSN_INVALID",
+      "severity": "ERROR",
+      "note": "SSN area 000",
+      "family": "E10089"
+    },
+    {
+      "member_id": "E10087",
+      "plan_code": "DEN-BASIC",
+      "rule": "DOB_FUTURE",
+      "severity": "ERROR",
+      "note": "birth year keyed as next year",
+      "family": "E10087"
+    },
+    {
+      "member_id": "E10085",
+      "plan_code": "VIS-STD",
+      "rule": "DATE_UNPARSEABLE",
+      "severity": "ERROR",
+      "note": "garbage birth date",
+      "family": "E10085"
+    },
+    {
+      "member_id": "E10083",
+      "plan_code": "MED-PPO",
+      "rule": "PLAN_UNKNOWN",
+      "severity": "ERROR",
+      "note": "plan not in catalog",
+      "family": "E10083"
+    },
+    {
+      "member_id": "E10234",
+      "plan_code": "DEN-BASIC",
+      "rule": "TIER_UNKNOWN",
+      "severity": "ERROR",
+      "note": "tier not recognized",
+      "family": "E10234"
+    },
+    {
+      "member_id": "E10229",
+      "plan_code": "MED-HDHP",
+      "rule": "TERM_BEFORE_EFFECTIVE",
+      "severity": "ERROR",
+      "note": "term date before effective date",
+      "family": "E10229"
+    },
+    {
+      "member_id": "E10041",
+      "plan_code": "VIS-STD",
+      "rule": "DUPLICATE_ROW",
+      "severity": "ERROR",
+      "note": "row pasted twice",
+      "family": "E10041"
+    },
+    {
+      "member_id": "E10228-01",
+      "plan_code": "MED-PPO",
+      "rule": "SSN_SHARED",
+      "severity": "ERROR",
+      "note": "spouse keyed with employee's SSN",
+      "family": "E10228"
+    },
+    {
+      "member_id": "E10026-02",
+      "plan_code": "VIS-STD",
+      "rule": "DEPENDENT_OVERAGE",
+      "severity": "WARNING",
+      "note": "child is 27",
+      "family": "E10026"
+    },
+    {
+      "member_id": "E10053",
+      "plan_code": "DEN-BASIC",
+      "rule": "TIER_DEPENDENT_MISMATCH",
+      "severity": "WARNING",
+      "note": "employee-only tier but spouse enrolled",
+      "family": "E10053"
+    },
+    {
+      "member_id": "E10224-09",
+      "plan_code": "VIS-STD",
+      "rule": "ORPHAN_DEPENDENT",
+      "severity": "ERROR",
+      "note": "child on vision, employee not on vision",
+      "family": "E10224"
+    }
+  ],
+  "carrier_defects": [
+    {
+      "member_id": "E10043",
+      "plan_code": "DEN-BASIC",
+      "kind": "MISSING_AT_CARRIER",
+      "note": "add never sent",
+      "family": "E10043"
+    },
+    {
+      "member_id": "E10093",
+      "plan_code": "VIS-STD",
+      "kind": "MISSING_AT_CARRIER",
+      "note": "add never sent",
+      "family": "E10093"
+    },
+    {
+      "member_id": "E10058",
+      "plan_code": "MED-PPO",
+      "kind": "MISSING_AT_CARRIER",
+      "note": "add never sent",
+      "family": "E10058"
+    },
+    {
+      "member_id": "E10231",
+      "plan_code": "DEN-BASIC",
+      "kind": "MISSING_AT_CARRIER",
+      "note": "add never sent",
+      "family": "E10231"
+    },
+    {
+      "member_id": "E10090",
+      "plan_code": "DEN-BASIC",
+      "kind": "TIER_MISMATCH",
+      "note": "carrier still has old tier",
+      "family": "E10090"
+    },
+    {
+      "member_id": "E10138",
+      "plan_code": "DEN-BASIC",
+      "kind": "RATE_MISMATCH",
+      "note": "carrier billing wrong rate",
+      "family": "E10138"
+    },
+    {
+      "member_id": "E10090",
+      "plan_code": "MED-HDHP",
+      "kind": "DOB_MISMATCH",
+      "note": "carrier DOB off by a day",
+      "family": "E10090"
+    },
+    {
+      "member_id": "E10015",
+      "plan_code": "MED-HDHP",
+      "kind": "NAME_MISMATCH",
+      "note": "name change not sent",
+      "family": "E10015"
+    },
+    {
+      "member_id": "E10040",
+      "plan_code": "MED-PPO",
+      "kind": "EFFECTIVE_DATE_MISMATCH",
+      "note": "carrier effective a month late",
+      "family": "E10040"
+    },
+    {
+      "member_id": "E10137",
+      "plan_code": "DEN-BASIC",
+      "kind": "NOT_ELIGIBLE_BILLED",
+      "note": "term never sent to carrier",
+      "family": "E10137"
+    },
+    {
+      "member_id": "E10135",
+      "plan_code": "DEN-BASIC",
+      "kind": "NOT_ELIGIBLE_BILLED",
+      "note": "term never sent to carrier",
+      "family": "E10135"
+    },
+    {
+      "member_id": "E10030",
+      "plan_code": "MED-PPO",
+      "kind": "NOT_ELIGIBLE_BILLED",
+      "note": "term never sent to carrier",
+      "family": "E10030"
+    },
+    {
+      "member_id": "E88001",
+      "plan_code": "MED-PPO",
+      "kind": "NOT_ELIGIBLE_BILLED",
+      "note": "member not on census at all",
+      "family": "E88001"
+    },
+    {
+      "member_id": "E10133",
+      "plan_code": "DEN-BASIC",
+      "kind": "TIER_MISMATCH",
+      "note": "knock-on of census tier error",
+      "family": "E10133"
+    },
+    {
+      "member_id": "E10053",
+      "plan_code": "DEN-BASIC",
+      "kind": "TIER_MISMATCH",
+      "note": "knock-on of census tier error",
+      "family": "E10053"
+    }
+  ]
+}

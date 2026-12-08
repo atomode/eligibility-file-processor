@@ -1,0 +1,36 @@
+# Plan catalog, monthly rates, and carrier crosswalk.
+# Synthetic values for demo purposes only.
+
+[run]
+retro_window_days = 60        # effective dates older than this need carrier approval
+dependent_age_limit = 26      # ACA dependent child age cutoff
+max_age = 110
+
+[plans.MED-PPO]
+carrier_plan_id = "ACME-PPO-500"
+line = "medical"
+rates = { EE = 612.40, ES = 1286.04, EC = 1102.32, FAM = 1775.96 }
+
+[plans.MED-HDHP]
+carrier_plan_id = "ACME-HSA-3000"
+line = "medical"
+rates = { EE = 418.75, ES = 879.38, EC = 753.75, FAM = 1214.38 }
+
+[plans.DEN-BASIC]
+carrier_plan_id = "TOOTH-DPPO-1"
+line = "dental"
+rates = { EE = 38.20, ES = 76.40, EC = 84.04, FAM = 122.24 }
+
+[plans.VIS-STD]
+carrier_plan_id = "CLEAR-VIS-A"
+line = "vision"
+rates = { EE = 9.85, ES = 19.70, EC = 18.72, FAM = 28.57 }
+
+# Baseline for impact math. These are ASSUMPTIONS, not measurements.
+# Replace them with a timed manual run (see README "Measuring the baseline").
+[baseline]
+manual_review_seconds_per_row = 45     # eyeballing one census row in Excel against the rules
+manual_recon_seconds_per_member = 60   # VLOOKUP + compare one member against the carrier roster
+manual_error_rate = 0.04               # share of defects a careful human misses
+hourly_cost_usd = 38.0                 # loaded cost of an ops analyst hour
+runs_per_year = 12                     # one census + one carrier bill per month, per employer group

@@ -1,0 +1,57 @@
+row,member_id,severity,rule,field,message,value
+46,E10119,ERROR,PLAN_UNKNOWN,plan_code,plan code not in plan catalog,MED-GOLD
+49,E10228-01,ERROR,SUBSCRIBER_QUARANTINED,subscriber_id,held because employee E10228 has errors,
+66,E10201,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10201', 'E10201-01']",
+106,E10201-01,ERROR,SUBSCRIBER_QUARANTINED,subscriber_id,held because employee E10201 has errors,
+173,E10143,ERROR,SSN_FORMAT,ssn,SSN must be 9 digits,***-**-9676
+176,E10224-09,ERROR,ORPHAN_DEPENDENT,subscriber_id,no employee E10224 enrolled in VIS-STD,
+185,E10201-02,ERROR,SUBSCRIBER_QUARANTINED,subscriber_id,held because employee E10201 has errors,
+212,E10201,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10201', 'E10201-01']",
+214,E10197,ERROR,DOB_FUTURE,dob,birth date is in the future,2027-12-01
+214,E10197,ERROR,EFFECTIVE_BEFORE_BIRTH,effective_date,coverage starts before the member was born,
+244,E10228-01,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10228', 'E10228-01']",
+261,E10130,ERROR,DUPLICATE_ROW,member_id,E10130 appears 2 times on VIS-STD,
+279,E10184,ERROR,SSN_FORMAT,ssn,SSN must be 9 digits,***-**-5563
+304,E10089,ERROR,SSN_INVALID,ssn,SSN uses a never-issued pattern,***-**-7787
+403,E10201-02,ERROR,SUBSCRIBER_QUARANTINED,subscriber_id,held because employee E10201 has errors,
+500,E10041,ERROR,DUPLICATE_ROW,member_id,E10041 appears 2 times on VIS-STD,
+508,E10087,ERROR,DOB_FUTURE,dob,birth date is in the future,2027-12-01
+508,E10087,ERROR,EFFECTIVE_BEFORE_BIRTH,effective_date,coverage starts before the member was born,
+635,E10201-01,ERROR,SUBSCRIBER_QUARANTINED,subscriber_id,held because employee E10201 has errors,
+692,E10178,ERROR,TERM_BEFORE_EFFECTIVE,termination_date,terminates 2026-10-17 before it starts 2026-11-01,
+699,E10245,ERROR,TIER_UNKNOWN,tier,coverage tier not recognized,EE+2
+715,E10130,ERROR,DUPLICATE_ROW,member_id,E10130 appears 2 times on VIS-STD,
+729,E10085,ERROR,DATE_UNPARSEABLE,dob,could not read dob as a date,13/45/1980
+778,E10155,ERROR,REQUIRED_MISSING,last_name,last_name is blank,
+780,E10228,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10228', 'E10228-01']",
+805,E10201,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10201', 'E10201-01']",
+822,E10228,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10228', 'E10228-01']",
+1074,E10041,ERROR,DUPLICATE_ROW,member_id,E10041 appears 2 times on VIS-STD,
+1099,E10212,ERROR,REQUIRED_MISSING,last_name,last_name is blank,
+1134,E10229,ERROR,TERM_BEFORE_EFFECTIVE,termination_date,terminates 2026-04-16 before it starts 2026-05-01,
+1139,E10227,ERROR,SSN_INVALID,ssn,SSN uses a never-issued pattern,***-**-3151
+1164,E10234,ERROR,TIER_UNKNOWN,tier,coverage tier not recognized,EMP & KIDS
+1255,E10083,ERROR,PLAN_UNKNOWN,plan_code,plan code not in plan catalog,MED-GOLD
+1264,E10228,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10228', 'E10228-01']",
+1272,E10228-01,ERROR,SUBSCRIBER_QUARANTINED,subscriber_id,held because employee E10228 has errors,
+1311,E10035,ERROR,DATE_UNPARSEABLE,dob,could not read dob as a date,13/45/1980
+1357,E10201-01,ERROR,SSN_SHARED,ssn,"same SSN used by members ['E10201', 'E10201-01']",
+231,E10133,WARNING,TIER_DEPENDENT_MISMATCH,tier,tier EE but enrolled dependents imply ES,EE
+332,E10026-02,WARNING,DEPENDENT_OVERAGE,dob,child dependent is 27; check disability extension or terminate at 26,1999-10-29
+674,E10244-02,WARNING,DEPENDENT_OVERAGE,dob,child dependent is 27; check disability extension or terminate at 26,1999-10-29
+744,E10053,WARNING,TIER_DEPENDENT_MISMATCH,tier,tier EE but enrolled dependents imply ES,EE
+2,E10055,FIX,AUTO_FIX,gender,normalized to 'F',f
+2,E10055,FIX,AUTO_FIX,tier,normalized to 'EC',Employee + Children
+3,E10213,FIX,AUTO_FIX,ssn,"normalized to 9 digits, no dashes",***-**-6054
+3,E10213,FIX,AUTO_FIX,tier,normalized to 'ES',Employee + Spouse
+4,E10057,FIX,AUTO_FIX,gender,normalized to 'F',f
+4,E10057,FIX,AUTO_FIX,tier,normalized to 'EE',Employee Only
+4,E10057,FIX,AUTO_FIX,relationship,normalized to 'EE',Self
+4,E10057,FIX,AUTO_FIX,zip_code,normalized to '06511',6511
+4,E10057,FIX,AUTO_FIX,plan_code,normalized to 'MED-PPO',med ppo
+5,E10145-01,FIX,AUTO_FIX,gender,normalized to 'M',m
+5,E10145-01,FIX,AUTO_FIX,tier,normalized to 'ES',Employee + Spouse
+5,E10145-01,FIX,AUTO_FIX,plan_code,normalized to 'VIS-STD',VIS_STD
+6,E10092,FIX,AUTO_FIX,tier,normalized to 'EC',Employee + Children
+6,E10092,FIX,AUTO_FIX,relationship,normalized to 'EE',Employee
+7,E10202-01,FIX,AUTO_FIX,gender,normalized to 'M',Male

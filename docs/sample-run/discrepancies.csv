@@ -1,0 +1,49 @@
+kind,member_id,plan_code,census_value,carrier_value,monthly_impact,action
+NOT_ELIGIBLE_BILLED,E88001,MED-PPO,,FAM,1775.96,Send term to carrier and request premium credit
+NOT_ELIGIBLE_BILLED,E10030,MED-PPO,,FAM,1775.96,Send term to carrier and request premium credit
+MISSING_AT_CARRIER,E10058,MED-PPO,EE,,-612.4,Send add to carrier; member may be denied at point of care (retro add over 60 days: needs carrier approval)
+MISSING_AT_CARRIER,E10043,DEN-BASIC,EC,,-84.04,Send add to carrier; member may be denied at point of care (retro add over 60 days: needs carrier approval)
+MISSING_AT_CARRIER,E10231,DEN-BASIC,EC,,-84.04,Send add to carrier; member may be denied at point of care (retro add over 60 days: needs carrier approval)
+NOT_ELIGIBLE_BILLED,E10135,DEN-BASIC,,EC,84.04,Send term to carrier and request premium credit
+TIER_MISMATCH,E10090,DEN-BASIC,FAM,ES,-45.84,Send tier change to carrier; true-up premium
+TIER_MISMATCH,E10133,DEN-BASIC,EE,ES,38.2,Send tier change to carrier; true-up premium
+TIER_MISMATCH,E10053,DEN-BASIC,EE,ES,38.2,Send tier change to carrier; true-up premium
+NOT_ELIGIBLE_BILLED,E10137,DEN-BASIC,,EE,38.2,Send term to carrier and request premium credit
+MISSING_AT_CARRIER,E10093,VIS-STD,ES,,-19.7,Send add to carrier; member may be denied at point of care (retro add over 60 days: needs carrier approval)
+RATE_MISMATCH,E10138,DEN-BASIC,122.24,132.02,9.78,Dispute invoice line with carrier account manager
+EFFECTIVE_DATE_MISMATCH,E10040,MED-PPO,2026-07-01,2026-08-01,0.0,Correct effective date with carrier
+NAME_MISMATCH,E10015,MED-HDHP,Patricia Martinez,Patricia Okonkwo,0.0,Send demographic correction
+DOB_MISMATCH,E10090,MED-HDHP,1999-08-21,1999-08-22,0.0,Send demographic correction; DOB mismatches cause claim denials
+PENDING_CENSUS_FIX,E10201-02,MED-HDHP,quarantined,FAM,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10234,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10155,MED-HDHP,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10212,MED-PPO,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10143,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10228,VIS-STD,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10224-09,VIS-STD,quarantined,EC,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10245,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10229,MED-HDHP,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10130,VIS-STD,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10227,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10228-01,DEN-BASIC,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10041,VIS-STD,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10228,MED-PPO,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10228,DEN-BASIC,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10201,DEN-BASIC,quarantined,FAM,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10178,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10201-01,MED-HDHP,quarantined,FAM,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10228-01,MED-PPO,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10083,MED-PPO,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10089,MED-HDHP,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10035,MED-PPO,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10184,MED-PPO,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10201-01,VIS-STD,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10228-01,VIS-STD,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10201-01,DEN-BASIC,quarantined,FAM,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10201,VIS-STD,quarantined,ES,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10087,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10085,VIS-STD,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10201-02,DEN-BASIC,quarantined,FAM,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10197,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10119,DEN-BASIC,quarantined,EE,0.0,"Fix the quarantined census row first, then re-run"
+PENDING_CENSUS_FIX,E10201,MED-HDHP,quarantined,FAM,0.0,"Fix the quarantined census row first, then re-run"
