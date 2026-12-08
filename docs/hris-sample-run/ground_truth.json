@@ -1,0 +1,132 @@
+{
+  "issues": [
+    {
+      "member_id": "E10371-02",
+      "rule": "REQUIRED_MISSING",
+      "severity": "ERROR",
+      "note": "dependent SSN never collected",
+      "family": "E10371",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10399-02",
+      "rule": "REQUIRED_MISSING",
+      "severity": "ERROR",
+      "note": "dependent SSN never collected",
+      "family": "E10399",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10215",
+      "rule": "SSN_SHARED",
+      "severity": "ERROR",
+      "note": "spouse keyed with employee SSN",
+      "family": "E10215",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10215-01",
+      "rule": "SSN_SHARED",
+      "severity": "ERROR",
+      "note": "spouse keyed with employee SSN",
+      "family": "E10215",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10461",
+      "rule": "DOB_FUTURE",
+      "severity": "ERROR",
+      "note": "birth year keyed as next year",
+      "family": "E10461",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10499-01",
+      "rule": "DEPENDENT_OVERAGE",
+      "severity": "WARNING",
+      "note": "child is 27",
+      "family": "E10499",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10093",
+      "rule": "TERM_BEFORE_EFFECTIVE",
+      "severity": "ERROR",
+      "note": "end date before start",
+      "family": "E10093",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10217",
+      "rule": "TIER_DEPENDENT_MISMATCH",
+      "severity": "WARNING",
+      "note": "Family level, spouse only",
+      "family": "E10217",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10235",
+      "rule": "PLAN_UNKNOWN",
+      "severity": "ERROR",
+      "note": "plan not in crosswalk",
+      "family": "E10235",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10027",
+      "rule": "TERM_NOT_PROPAGATED",
+      "severity": "WARNING",
+      "note": "terminated, elections open",
+      "family": "E10027",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10166",
+      "rule": "TERM_NOT_PROPAGATED",
+      "severity": "WARNING",
+      "note": "terminated, elections open",
+      "family": "E10166",
+      "as_of": "2026-11-01"
+    },
+    {
+      "member_id": "E10041",
+      "rule": "TERM_NOT_PROPAGATED",
+      "severity": "WARNING",
+      "note": "terminated, elections open",
+      "family": "E10041",
+      "as_of": "2026-11-13"
+    }
+  ],
+  "deduction_variances": [
+    {
+      "enrollment_id": "BEN-000516",
+      "member_id": "E10217",
+      "note": "Family level keyed, payroll still deducts Employee + Spouse",
+      "monthly_variance": -22.92
+    },
+    {
+      "enrollment_id": "BEN-001120",
+      "member_id": "E10487",
+      "note": "stale prior-year rate",
+      "monthly_variance": -31.5
+    },
+    {
+      "enrollment_id": "BEN-000609",
+      "member_id": "E10257",
+      "note": "stale prior-year rate",
+      "monthly_variance": -27.0
+    },
+    {
+      "enrollment_id": "BEN-000395",
+      "member_id": "E10168",
+      "note": "tier changed, deduction not updated",
+      "monthly_variance": -587.9
+    },
+    {
+      "enrollment_id": "BEN-000184",
+      "member_id": "E10082",
+      "note": "tier changed, deduction not updated",
+      "monthly_variance": -587.9
+    }
+  ]
+}

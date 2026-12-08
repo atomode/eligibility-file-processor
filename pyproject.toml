@@ -5,21 +5,23 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "eligibility-file-processor"
 version = "0.1.0"
-description = "Validate messy benefits census files, load them to Postgres, reconcile against carrier rosters, and emit 834s."
+description = "Validate benefits census files and sync an HRIS API into Postgres: reconcile, emit 834s, build a star-schema warehouse."
 requires-python = ">=3.11"
-dependencies = ["psycopg[binary]>=3.1"]
+dependencies = ["psycopg[binary]>=3.1", "httpx>=0.27"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [project.scripts]
 elig = "eligibility.cli:main"
+hris = "hris_sync.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 eligibility = ["sql/*.sql"]
+hris_sync = ["sql/*.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

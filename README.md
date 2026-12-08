@@ -1,10 +1,19 @@
-# Eligibility File Processor
+# Eligibility File Processor + HRIS Warehouse Sync
 
 ![ci](https://github.com/atomode/eligibility-file-processor/actions/workflows/ci.yml/badge.svg)
 
 Validates messy employer census files, quarantines bad rows, loads clean enrollment into Postgres, reconciles it against the carrier's bill, and writes the outbound 834 plus a work queue ranked by dollar impact.
 
 Written as an automation case study: the manual process it replaces, the requirements, the solution, and what it measurably changes. **All data in this repo is synthetic.** Generated SSNs use the 9xx area, which the SSA has never issued.
+
+The repo has two parts that share one Postgres model:
+
+| | Intake | Read |
+|---|---|---|
+| **Part 1: Eligibility file processor** (this page) | Census CSVs emailed by employers, carrier bills | Below |
+| **Part 2: HRIS API to benefits warehouse** | Nightly incremental REST sync of employees, dependents and elections, into a star schema | [Summary](#part-2-hris-api-to-benefits-warehouse) and the [full case study](docs/hris-case-study.md) |
+
+Both parts run every record through the same validation rules before anything reaches `core.*`.
 
 ## Results on the sample file
 
@@ -27,6 +36,23 @@ A 250-employee group: 1,407 census rows and 1,306 carrier roster lines, with 40 
 The estimates are assumptions, not measurements. See [Measuring the baseline](#measuring-the-baseline) for how to replace them with a timed manual run.
 
 Full sample output: [`docs/sample-run/summary.md`](docs/sample-run/summary.md), [`discrepancies.csv`](docs/sample-run/discrepancies.csv), [`issues_excerpt.csv`](docs/sample-run/issues_excerpt.csv).
+
+## Part 2: HRIS API to benefits warehouse
+
+`src/hris_sync/` pulls employees, dependents and benefit elections from an HRIS REST API every night. It lands only what changed, validates it with the Part 1 rules, loads `core.*`, and builds a de-identified star schema (`dw.*`) with department history (SCD type 2), a monthly enrollment and cost fact, and a payroll-deduction snapshot. The API is a mock with real-world failure modes: rate limits, 503s and an outage mid-sync.
+
+One simulated month: 516 employees, 2,538 covered lives, 78 HR changes, 3% of calls rate-limited and 5% failing ([sample run](docs/hris-sample-run/summary.md)).
+
+| | Measured |
+|---|---|
+| Planted HR data defects caught | **12 of 12**, 0 false-positive families |
+| Payroll deductions that don't match the rate table | **5 of 5** found: **$15,086 a year** the employer was absorbing |
+| Terminated in HR, benefits left open | **3 of 3** flagged on the next sync, before $2,416/month of premium kept billing |
+| API faults | 22 retries absorbed. One sync ran out of retries during an outage. The next run resumed from its last committed page |
+| Records per nightly sync | median **13**, against 2,434 for a full pull. A forced full re-sync afterwards found **0** differences |
+| Analyst time | about **240 hours a year**, *estimated* from assumptions in `config/hris.toml` |
+
+Design, trade-offs, star schema diagram and tests: **[docs/hris-case-study.md](docs/hris-case-study.md)**.
 
 ---
 
@@ -128,7 +154,7 @@ flowchart LR
 
 ### Data model
 
-`core.member`, `core.enrollment`, `core.plan` and `core.plan_rate` hold the current state. They are shaped so a warehouse layer can build `dim_member`, `dim_plan` and `fact_enrollment_month` on top. That is the planned next project: a REST integration from a mock HRIS into a star schema. `etl.pipeline_run`, `etl.validation_issue` and `etl.quarantined_row` hold the audit trail. `recon.discrepancy` and the view `recon.v_run_summary` feed reporting. Starter queries are in [`docs/queries.sql`](docs/queries.sql).
+`core.member`, `core.enrollment`, `core.plan` and `core.plan_rate` hold the current state. Part 2 builds `dw.dim_member`, `dw.dim_plan`, `dw.dim_employee` and `dw.fact_enrollment_month` on top of them, and loads the same tables from an HRIS API. `etl.pipeline_run`, `etl.validation_issue` and `etl.quarantined_row` hold the audit trail. `recon.discrepancy` and the view `recon.v_run_summary` feed reporting. Starter queries are in [`docs/queries.sql`](docs/queries.sql).
 
 ## 4. Impact
 
@@ -148,7 +174,7 @@ To turn the estimate into a measurement:
 
 - The 834 writer is simplified. Production feeds follow each carrier's companion guide and pass an EDI validator such as an X12 SNIP level 1 to 4 check before transmission.
 - It sends full files only. Most carriers prefer change files (adds, changes and terms since the last send). `core.enrollment` already holds the prior state, so the diff is the next feature.
-- Intake is a CLI. A production version would pull from SFTP or an HRIS API on a schedule and post the summary to Slack or email.
+- Census intake is a CLI. A production version would pull from SFTP on a schedule and post the summary to Slack or email. Employers on a modern HRIS can skip the file entirely: see Part 2.
 - New employer layouts need a header alias added. An LLM could propose the mapping for a person to approve, which fits "AI where it adds value".
 
 ## Quick start
@@ -158,7 +184,8 @@ python -m venv .venv && source .venv/bin/activate
 make install          # pip install -e ".[dev]"
 make db               # Postgres 16 in Docker
 make demo             # run on sample_data, load to Postgres, write out/demo/
-make test             # 51 tests, including Postgres integration
+make test             # 77 tests, including Postgres integration
+make hris-demo        # Part 2: a simulated month of nightly HRIS syncs; drops and rebuilds the schemas
 ```
 
 Without Docker, leave off `--db` and the pipeline runs the same way without loading:
@@ -179,6 +206,14 @@ src/eligibility/
   report.py impact.py    summary, CSVs, hours and dollars
   synth.py               synthetic data with planted defects + ground truth
   pipeline.py cli.py     orchestration, `elig` command
+config/hris.toml         HRIS code mappings, employer contribution strategy, API and baseline settings
+src/hris_sync/
+  mock_hris.py           mock HRIS REST API + simulated HR activity + planted defects
+  client.py              auth, cursor pagination, retries with backoff and Retry-After
+  sync.py                watermark sync, raw landing, change detection, core load, audit
+  transform.py           HRIS records -> eligibility rows, HRIS-only rules, shared validation
+  warehouse.py sql/      star schema: dims, SCD2, monthly fact, deduction snapshot, views
+  demo.py report.py cli.py   `hris demo`, `hris sync`, `hris mock-server`
 tests/                   unit, end-to-end detection scoring, Postgres integration
-docs/                    sample run output, SQL queries
+docs/                    sample run output, SQL queries, Part 2 case study
 ```

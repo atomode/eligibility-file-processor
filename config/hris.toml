@@ -1,0 +1,63 @@
+# HRIS integration settings. Synthetic values for demo purposes only.
+# Plan rates and the carrier crosswalk live in plans.toml; this file maps the
+# HRIS vocabulary onto them and holds the employer contribution strategy.
+
+[api]
+page_size = 200
+max_attempts = 6            # per request, including the first try
+backoff_base_seconds = 0.5  # exponential: 0.5, 1, 2, 4 ... with full jitter
+backoff_cap_seconds = 30
+timeout_seconds = 10
+lookback_minutes = 5        # re-read this much before the watermark to absorb clock skew
+
+# HRIS benefit plan id -> plan_code in plans.toml
+[plan_map]
+"hris-med-ppo500" = "MED-PPO"
+"hris-med-hsa3000" = "MED-HDHP"
+"hris-den-dppo" = "DEN-BASIC"
+"hris-vis-std" = "VIS-STD"
+
+[tier_map]
+"Employee Only" = "EE"
+"Employee + Spouse" = "ES"
+"Employee + Child(ren)" = "EC"
+"Family" = "FAM"
+
+[relationship_map]
+"Spouse" = "SP"
+"Domestic Partner" = "SP"
+"Child" = "CH"
+"Stepchild" = "CH"
+
+[pay_periods_per_year]
+biweekly = 26
+semimonthly = 24
+weekly = 52
+monthly = 12
+
+# Share of the monthly premium the employer pays, by line and tier.
+[employer_share.medical]
+EE = 0.80
+ES = 0.65
+EC = 0.65
+FAM = 0.60
+
+[employer_share.dental]
+EE = 0.50
+ES = 0.50
+EC = 0.50
+FAM = 0.50
+
+[employer_share.vision]
+EE = 0.0
+ES = 0.0
+EC = 0.0
+FAM = 0.0
+
+# Baseline for impact math. These are ASSUMPTIONS, not measurements.
+# Replace them with timings from the team that does this work today.
+[baseline]
+manual_minutes_per_change = 4          # read HR change report row, key it into the admin system
+manual_audit_seconds_per_election = 45 # monthly payroll-deduction vs rate check in Excel
+batch_interval_days = 7                # HR sends a change report once a week
+hourly_cost_usd = 38.0
