@@ -57,6 +57,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if not a.db:
         p.error("--db or DATABASE_URL is required")
+    if not a.db.lower().startswith(("postgresql://", "postgres://")):
+        p.error("the HRIS sync and warehouse run on PostgreSQL only for now; "
+                "SQL Server is supported by `elig run`")
     if a.cmd == "sync":
         import psycopg
 

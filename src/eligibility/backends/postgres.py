@@ -1,25 +1,19 @@
-"""Postgres persistence: audit trail, idempotent upserts, discrepancy history."""
+"""PostgreSQL backend: audit trail, idempotent upserts, discrepancy history."""
 
 from __future__ import annotations
 
-import hashlib
 import logging
-import os
 from importlib.resources import files
 
 import psycopg
 from psycopg.types.json import Jsonb
 
-from .config import Config
-from .models import Enrollment, Issue, mask_ssn
-from .reconcile import Discrepancy
+from ..config import Config
+from ..models import Enrollment, Issue, mask_ssn
+from ..reconcile import Discrepancy
+from . import masked_raw, ssn_hash
 
 log = logging.getLogger(__name__)
-
-
-def ssn_hash(ssn: str) -> str:
-    salt = os.environ.get("ELIG_SSN_SALT", "dev-only-salt-change-me")
-    return hashlib.sha256((salt + ssn).encode()).hexdigest()
 
 
 def connect(url: str) -> psycopg.Connection:
@@ -83,7 +77,7 @@ def save_results(conn, run_id: int, clean: list[Enrollment], quarantined: list[E
         )
         cur.executemany(
             "INSERT INTO etl.quarantined_row VALUES (%s,%s,%s,%s)",
-            [(run_id, e.row_num, e.member_id, Jsonb(_masked_raw(e.raw))) for e in quarantined],
+            [(run_id, e.row_num, e.member_id, Jsonb(masked_raw(e.raw))) for e in quarantined],
         )
         # members: one row per person even if they are on several plans
         people = {e.member_id: e for e in clean}
@@ -129,10 +123,3 @@ def save_results(conn, run_id: int, clean: list[Enrollment], quarantined: list[E
     log.info("run %s saved: %d members, %d enrollments, %d issues, %d discrepancies",
              run_id, len(people), len(clean), len(issues), len(discrepancies))
 
-
-def _masked_raw(raw: dict[str, str]) -> dict[str, str]:
-    return {k: (mask_ssn(v) if "ssn" in k.lower() or "social" in k.lower() else v)
-            for k, v in raw.items()}
-
-
-__all__ = ["already_processed", "connect", "fail_run", "migrate", "save_results", "start_run"]

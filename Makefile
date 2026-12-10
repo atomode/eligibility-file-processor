@@ -1,17 +1,23 @@
 DB ?= postgresql://elig:elig@localhost:5432/eligibility
+MSSQL ?= mssql://sa:Elig_Pass123!@localhost:1433/eligibility
 AS_OF ?= 2026-12-01
 
-.PHONY: install db data demo test lint
+.PHONY: install db db-mssql data demo demo-mssql test lint
 install:
 	python -m pip install -e ".[dev]"
 db:
-	docker compose up -d --wait
+	docker compose up -d --wait db
+db-mssql:      ## SQL Server 2022 Developer edition in Docker
+	docker compose --profile mssql up -d --wait mssql
 data:
 	elig generate --out sample_data --as-of $(AS_OF)
 demo:
 	elig run --census sample_data/census.csv --carrier sample_data/carrier_roster.csv \
 	  --as-of $(AS_OF) --out out/demo --db $(DB) --force
-test:
+demo-mssql:
+	elig run --census sample_data/census.csv --carrier sample_data/carrier_roster.csv \
+	  --as-of $(AS_OF) --out out/demo-mssql --db '$(MSSQL)' --force
+test:          ## set MSSQL_URL too to include the SQL Server integration tests
 	DATABASE_URL=$(DB) pytest -q
 lint:
 	ruff check src tests
