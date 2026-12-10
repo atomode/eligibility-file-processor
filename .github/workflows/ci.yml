@@ -13,8 +13,19 @@ jobs:
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U elig" --health-interval 2s --health-retries 15
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: "Elig_Pass123!"
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Elig_Pass123!' -Q 'SELECT 1' || exit 1"
+          --health-interval 5s --health-retries 30
     env:
       DATABASE_URL: postgresql://elig:elig@localhost:5432/eligibility
+      MSSQL_URL: mssql://sa:Elig_Pass123!@localhost:1433/eligibility_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,5 +33,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check src tests
       - run: pytest -q
+      - name: SQL Server demo smoke run
+        run: elig run --census sample_data/census.csv --carrier sample_data/carrier_roster.csv --as-of 2026-12-01 --out out/mssql-demo --db "$MSSQL_URL"
       - name: HRIS demo smoke run
         run: hris demo --db "$DATABASE_URL" --reset --days 5 --out out/hris-demo

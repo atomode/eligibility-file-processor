@@ -2,7 +2,7 @@
 
 ![ci](https://github.com/atomode/eligibility-file-processor/actions/workflows/ci.yml/badge.svg)
 
-Validates messy employer census files, quarantines bad rows, loads clean enrollment into Postgres, reconciles it against the carrier's bill, and writes the outbound 834 plus a work queue ranked by dollar impact.
+Validates messy employer census files, quarantines bad rows, loads clean enrollment into PostgreSQL or Microsoft SQL Server, reconciles it against the carrier's bill, and writes the outbound 834 plus a work queue ranked by dollar impact.
 
 Written as an automation case study: the manual process it replaces, the requirements, the solution, and what it measurably changes. **All data in this repo is synthetic.** Generated SSNs use the 9xx area, which the SSA has never issued.
 
@@ -107,7 +107,7 @@ flowchart LR
     V -->|ERROR| Q[quarantine<br/>+ hold dependents]
     V -->|clean| R[reconcile]
     K[carrier_roster.csv] --> R
-    R --> DB[(Postgres<br/>core / etl / recon)]
+    R --> DB[(Postgres or SQL Server<br/>core / etl / recon)]
     Q --> DB
     V --> X[outbound.834]
     R --> S[summary.md<br/>discrepancies.csv<br/>issues.csv]
@@ -118,7 +118,7 @@ flowchart LR
 | Ingest | `ingest.py`, `normalize.py` | Matches headers by alias (R1). Repairs dates, SSN dashes, ZIP zeros, name casing, tier and plan spellings, and logs each fix as an `AUTO_FIX` (R2) |
 | Validate | `validate.py` | Row rules and whole-file rules. `ERROR` quarantines the row, `WARNING` loads it but flags it (R3). Dependents of a held employee are held too (R4) |
 | Reconcile | `reconcile.py` | Matches census to carrier on member and plan, then prices every difference from the rate table (R5) |
-| Load | `db.py`, `sql/schema.sql` | One transaction per run. Upserts into `core.*`, skips files already processed by SHA-256 unless `--force` is passed (R6). Stores a salted SSN hash plus the last 4 digits only (R7). Full audit in `etl.*` (R8) |
+| Load | `db.py`, `backends/`, `sql/` | PostgreSQL or SQL Server, chosen by the URL. One transaction per run. Upserts into `core.*`, skips files already processed by SHA-256 unless `--force` is passed (R6). Stores a salted SSN hash plus the last 4 digits only (R7). Full audit in `etl.*` (R8) |
 | Report | `report.py`, `impact.py` | Summary with a dollars-first headline, work-queue CSVs, and hours saved (R9) |
 | 834 | `x834.py` | Writes a simplified X12 834 5010 full file (INS, REF, NM1, DMG, HD, DTP) for the clean rows |
 
@@ -156,6 +156,23 @@ flowchart LR
 
 `core.member`, `core.enrollment`, `core.plan` and `core.plan_rate` hold the current state. Part 2 builds `dw.dim_member`, `dw.dim_plan`, `dw.dim_employee` and `dw.fact_enrollment_month` on top of them, and loads the same tables from an HRIS API. `etl.pipeline_run`, `etl.validation_issue` and `etl.quarantined_row` hold the audit trail. `recon.discrepancy` and the view `recon.v_run_summary` feed reporting. Starter queries are in [`docs/queries.sql`](docs/queries.sql).
 
+### Database backends
+
+The eligibility processor writes the same tables to either database. The scheme of `--db` (or `$DATABASE_URL`) picks the backend:
+
+| | PostgreSQL (default) | Microsoft SQL Server 2019+ |
+|---|---|---|
+| URL | `postgresql://user:pass@host:5432/db` | `mssql://user:pass@host:1433/db` |
+| Driver | psycopg 3 | pymssql (`pip install -e ".[mssql]"`) |
+| Schema | `sql/schema.sql` | `sql/schema_mssql.sql` |
+| Upsert | `INSERT ... ON CONFLICT DO UPDATE` | `MERGE` from a `#temp` staging table |
+| New run ID | `RETURNING run_id` | `OUTPUT INSERTED.run_id` |
+| Quarantined row JSON | `JSONB` | `NVARCHAR(MAX)` with `CHECK (ISJSON(raw) = 1)` |
+| Bulk insert | `executemany` | Multi-row `VALUES` batches kept under the 2,100-parameter limit |
+| 27,000-row census, end to end | about 6 s | about 28 s (78,000 audit rows dominate; `bcp` or `bulk_copy` is the next speed-up) |
+
+The SQL Server backend creates the database if it doesn't exist. The same integration tests run against both databases in CI, including a check that both store identical `core.enrollment` rows for the same input. Part 2, the HRIS sync and warehouse, is PostgreSQL only for now. It uses Postgres-specific SQL for SCD2 and month series, and its CLI refuses a SQL Server URL with a clear message.
+
 ## 4. Impact
 
 **What is measured:** runtime, detection rate on planted defects, false positives, and dollar discrepancies. These come from the run and are checked by tests.
@@ -184,7 +201,9 @@ python -m venv .venv && source .venv/bin/activate
 make install          # pip install -e ".[dev]"
 make db               # Postgres 16 in Docker
 make demo             # run on sample_data, load to Postgres, write out/demo/
-make test             # 77 tests, including Postgres integration
+make db-mssql         # optional: SQL Server 2022 Developer edition in Docker
+make demo-mssql       # same run, loaded to SQL Server
+make test             # 83 tests; set MSSQL_URL to include the SQL Server integration tests
 make hris-demo        # Part 2: a simulated month of nightly HRIS syncs; drops and rebuilds the schemas
 ```
 
@@ -201,7 +220,8 @@ elig generate --employees 5000 --out /tmp/big   # bigger synthetic files
 config/plans.toml        plan catalog, rates, carrier crosswalk, baseline assumptions
 src/eligibility/
   ingest.py normalize.py validate.py reconcile.py    the pipeline stages
-  db.py sql/schema.sql   Postgres load + audit
+  db.py backends/        load + audit: postgres.py, mssql.py (picked by URL scheme)
+  sql/                   schema.sql (PostgreSQL), schema_mssql.sql (SQL Server)
   x834.py                outbound X12 834
   report.py impact.py    summary, CSVs, hours and dollars
   synth.py               synthetic data with planted defects + ground truth
@@ -214,6 +234,6 @@ src/hris_sync/
   transform.py           HRIS records -> eligibility rows, HRIS-only rules, shared validation
   warehouse.py sql/      star schema: dims, SCD2, monthly fact, deduction snapshot, views
   demo.py report.py cli.py   `hris demo`, `hris sync`, `hris mock-server`
-tests/                   unit, end-to-end detection scoring, Postgres integration
+tests/                   unit, end-to-end detection scoring, Postgres + SQL Server integration
 docs/                    sample run output, SQL queries, Part 2 case study
 ```
